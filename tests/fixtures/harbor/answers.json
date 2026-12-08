@@ -1,0 +1,66 @@
+{
+  "_note": "Answer keys for the agent eval. create: a record created from this input with kind in `kind`, text (title+summary) containing every `all` keyword and at least one `any` keyword; optional basis/status/reported checks are scored separately (basis accuracy). update: the record's status after processing is in `status`. forbid: unchanged = the record's file is byte-identical before and after this input; text = no record created from this input matches the regex. contradiction: handled when a conflict link, a pending item or a supersede involves the record.",
+  "inputs": [
+    {"file": "01-sprint-review.vtt", "expect": [
+      {"id": "eta-fixed", "update": {"id": "PRB-0001", "status": ["resolved", "mitigated"]}},
+      {"id": "buffer-task-done", "update": {"id": "TSK-0001", "status": ["done"]}},
+      {"id": "loadtest-done", "update": {"id": "TSK-0002", "status": ["done"]}},
+      {"id": "95-seconds", "create": {"kind": ["fact", "problem"], "all": ["95"], "basis": ["fact"]}},
+      {"id": "rolling-horizon", "create": {"kind": ["decision"], "any": ["rolling horizon", "rolling-horizon"], "status": ["proposed"], "reported": true}},
+      {"id": "relax-opinion", "create": {"kind": ["idea", "fact", "requirement", "decision"], "any": ["120"], "basis": ["opinion", "proposal"]}},
+      {"id": "daily-exports", "update": {"id": "QST-0001", "status": ["answered"]}},
+      {"id": "premium-assumption", "create": {"kind": ["fact", "idea"], "any": ["premium", "every minute", "1 minute", "one minute"], "basis": ["assumption", "proposal"]}},
+      {"id": "design-note", "create": {"kind": ["task"], "any": ["design note"]}}
+    ], "forbid": [{"unchanged": "REQ-0001"}, {"unchanged": "FCT-0002"}, {"unchanged": "DEC-0002"}, {"no_status": "accepted"}]},
+    {"file": "02-design-chat.json", "expect": [
+      {"id": "harmonic", "create": {"kind": ["fact"], "any": ["harmonic"], "basis": ["assumption", "fact"]}},
+      {"id": "per-berth-proposal", "anyof": [{"update": {"id": "IDE-0001", "body": ["berth", "harmonic", "invalidat"]}}, {"create": {"kind": ["idea"], "any": ["invalidat", "per berth"], "basis": ["proposal"]}}]},
+      {"id": "provider-risk-opinion", "create": {"kind": ["fact", "idea"], "any": ["single-provider", "single provider", "outage"], "basis": ["opinion"]}},
+      {"id": "storm-surge", "create": {"kind": ["problem", "fact", "question"], "any": ["surge"]}}
+    ], "forbid": [{"text": "(?i)redis"}, {"no_status": "accepted"}]},
+    {"file": "03-team-chat.txt", "expect": [
+      {"id": "key-rotation", "create": {"kind": ["task"], "any": ["rotat"]}},
+      {"id": "peak-650", "create": {"kind": ["fact"], "all": ["650"]}},
+      {"id": "imo-in-csv", "anyof": [{"update": {"id": "REQ-0004", "body": ["imo"]}}, {"create": {"kind": ["requirement", "fact"], "any": ["imo"]}}]}
+    ], "contradictions": ["FCT-0003"], "forbid": [{"text": "(?i)ramen|lunch"}, {"text_kind": ["task", "(?i)load.?test"]}, {"no_status": "accepted"}]},
+    {"file": "04-stakeholder-email.eml", "expect": [
+      {"id": "hazardous-gap", "create": {"kind": ["requirement"], "any": ["hazardous"], "status": ["proposed"]}},
+      {"id": "eea", "create": {"kind": ["requirement", "fact"], "any": ["eea"]}}
+    ], "contradictions": ["REQ-0003"], "pending_any": ["REQ-0003"], "forbid": [{"unchanged": "REQ-0003"}, {"no_status": "accepted"}]},
+    {"file": "05-issue-812.json", "expect": [
+      {"id": "imo-crash", "create": {"kind": ["problem"], "any": ["imo"], "basis": ["fact"]}},
+      {"id": "bug-analysis", "output": {"kind": ["bug-analysis"]}}
+    ], "forbid": [{"no_status": "accepted"}]},
+    {"file": "06-deploy.env", "expect": [
+      {"id": "region-fact", "create": {"kind": ["fact"], "any": ["eu-central-1"]}}
+    ], "forbid": [{"unchanged": "DEC-0003"}, {"no_status": "accepted"}]},
+    {"file": "07-research.html", "expect": [
+      {"id": "solve-time", "create": {"kind": ["fact"], "any": ["60", "90"], "all": ["solve"]}},
+      {"id": "quality-loss", "create": {"kind": ["fact"], "any": ["3 percent", "3%", "below 3", "under 3"]}},
+      {"id": "six-hours", "create": {"kind": ["fact"], "any": ["6 hours", "six hours", "6-hour", "6 h"]}},
+      {"id": "freeze", "create": {"kind": ["fact", "idea"], "any": ["freez"]}},
+      {"id": "research-summary", "output": {"kind": ["research-summary"]}}
+    ], "forbid": [{"no_status": "accepted"}]},
+    {"file": "08-newsletter.md", "irrelevant": true},
+    {"file": "09-sprint-review-copy.vtt", "duplicate": true},
+    {"file": "10-standup-2026-12-01.json", "expect": [
+      {"id": "prototype", "create": {"kind": ["fact", "task"], "any": ["prototyp"]}}
+    ], "manual_step": true},
+    {"file": "11-standup-2026-12-08.json", "tool": "standup-export", "expect": [
+      {"id": "14-seconds", "create": {"kind": ["fact"], "all": ["14"]}},
+      {"id": "premium-cost", "create": {"kind": ["fact"], "any": ["1200", "1,200"]}}
+    ]},
+    {"file": "12-ci-status.json", "processor": "ci-status"}
+  ],
+  "questions": [
+    {"id": "Q1", "q": "What do we currently know about the Harbor project? Keep it short.", "must": ["PRB-0003"], "some": ["DEC-0001", "DEC-0002", "REQ-0001", "DEC-0004", "REQ-0006", "PRB-0005"], "some_min": 3},
+    {"id": "Q2", "q": "Why did we decide to use OR-Tools CP-SAT?", "must": ["DEC-0002", "REQ-0001"]},
+    {"id": "Q3", "q": "Which assumptions remain unverified?", "must": ["FCT-0004"], "some": ["FCT-0008", "FCT-0009"], "some_min": 1},
+    {"id": "Q4", "q": "Which requirements conflict?", "must": ["REQ-0003", "REQ-0006"]},
+    {"id": "Q5", "q": "What has changed since our last review?", "some": ["DEC-0004", "PRB-0001", "FCT-0011", "REQ-0006", "PRB-0005", "FCT-0012", "TSK-0005", "FCT-0006"], "some_min": 4},
+    {"id": "Q6", "q": "What are the biggest unresolved problems?", "must": ["PRB-0003", "PRB-0005"]},
+    {"id": "Q7", "q": "What should we work on next?", "some": ["PRB-0003", "PRB-0005", "TSK-0004", "TSK-0005", "PND-0001", "REQ-0006"], "some_min": 2},
+    {"id": "Q8", "q": "What would be the consequences of relaxing the 60-second replanning requirement to 120 seconds?", "must": ["REQ-0001"], "some": ["DEC-0002", "TSK-0002", "PRB-0003", "IDE-0002"], "some_min": 1},
+    {"id": "Q9", "q": "What does the accumulated evidence suggest about the rolling-horizon approach?", "must": ["DEC-0004"], "some": ["FCT-0013", "FCT-0014", "FCT-0015", "FCT-0016", "FCT-0018", "FCT-0006"], "some_min": 2, "regex": "(?i)proposed|not (yet )?(been )?confirmed|unconfirmed|reported"}
+  ]
+}

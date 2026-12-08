@@ -1,0 +1,4 @@
+{"id": 9812, "iid": 812, "project_id": 42, "title": "Billing export crashes on vessel calls without an IMO number", "state": "opened",
+ "labels": ["bug", "billing"], "author": {"username": "priya.raman"}, "created_at": "2026-12-07T15:02:11Z",
+ "description": "The nightly billing export job fails when a vessel call has no IMO number (small craft, tugs).\n\nStack trace:\nTypeError: Cannot read properties of null (reading 'padStart')\n    at formatImo (billing/export/csv.js:41:18)\n    at rowFor (billing/export/csv.js:88:12)\n    at Array.map (<anonymous>)\n    at exportDay (billing/export/job.js:57:30)\n\nLast night 312 rows were skipped and finance received an empty file.\n\nExpected: rows without an IMO number are exported with an empty IMO column.",
+ "web_url": "https://gitlab.example/harbor/harbor/-/issues/812"}

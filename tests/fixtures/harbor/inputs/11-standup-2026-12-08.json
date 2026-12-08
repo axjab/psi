@@ -1,0 +1,6 @@
+{"standupbot_export": 1, "team": "harbor", "users": {"U01": "mira", "U02": "jonas", "U03": "priya"},
+ "entries": [
+  {"user": "U01", "ts": 1796720400, "yesterday": "SeaTrack call", "today": "write up premium plan options", "blockers": "SeaTrack premium costs 1200 EUR per month, needs budget approval"},
+  {"user": "U02", "ts": 1796720460, "yesterday": "rolling horizon prototype", "today": "clean up the prototype", "blockers": "none; the rolling horizon prototype replans 40 vessels in 14 seconds"},
+  {"user": "U03", "ts": 1796720520, "yesterday": "got the CSV field list from finance", "today": "update the export", "blockers": "none"}
+ ]}

@@ -1,0 +1,6 @@
+{"standupbot_export": 1, "team": "harbor", "users": {"U01": "mira", "U02": "jonas", "U03": "priya"},
+ "entries": [
+  {"user": "U01", "ts": 1796115600, "yesterday": "reconnect buffering code review", "today": "ask SeaTrack about premium plan pricing", "blockers": "none"},
+  {"user": "U02", "ts": 1796115660, "yesterday": "load test setup", "today": "prototype the rolling horizon in a branch", "blockers": "none"},
+  {"user": "U03", "ts": 1796115720, "yesterday": "billing schema draft", "today": "wait for finance", "blockers": "finance has not sent the CSV field list"}
+ ]}

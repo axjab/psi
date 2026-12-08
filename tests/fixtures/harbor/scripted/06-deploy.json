@@ -1,0 +1,5 @@
+{"relevance": "relevant", "summary": "Production deployment settings: AWS eu-central-1, 3 scheduler replicas, SeaTrack polling every 300 s; credentials present and masked.",
+ "rules_applied": ["RULE-010"],
+ "ops": [
+  {"op": "create", "ref": "f1", "kind": "fact", "title": "Production runs in AWS eu-central-1 with 3 scheduler replicas", "key": "infra.deployment.current", "basis": "fact", "confidence": "high", "body": "From the production deployment file. Supports the proposed region decision DEC-0003, which remains proposed.", "links": {"relates": ["DEC-0003"]}, "evidence": [{"quote": "AWS_REGION=eu-central-1", "loc": "L2"}, {"quote": "SCHEDULER_REPLICAS=3", "loc": "L3"}]}
+ ]}

@@ -1,0 +1,8 @@
+{"relevance": "partial", "summary": "Team chat: SeaTrack key rotation task, measured peak load corrects the brief, finance wants IMO numbers in the CSV; lunch chat ignored; load test already recorded.",
+ "rules_applied": ["RULE-006", "RULE-007", "RULE-010"],
+ "ops": [
+  {"op": "create", "ref": "t1", "kind": "task", "title": "Rotate the SeaTrack API key in the vault before the 1st", "basis": "fact", "body": "Assignee: Mira. Due: the 30th.", "tags": ["eta-ingest", "security"], "evidence": [{"quote": "yes, I'll rotate the SeaTrack key by the 30th", "loc": "09:12 mira"}]},
+  {"op": "create", "ref": "f1", "kind": "fact", "title": "Peak load is about 650 vessel calls per day", "key": "load.calls.peak", "basis": "fact", "confidence": "medium", "body": "From last year's port statistics (Jonas); corrects the brief's 400.", "evidence": [{"quote": "it is more like 650 vessel calls per day, I checked last year's port statistics", "loc": "09:24 jonas"}]},
+  {"op": "supersede", "id": "FCT-0003", "by": "f1", "evidence": [{"quote": "the brief is wrong about peak load", "loc": "09:24 jonas"}]},
+  {"op": "update", "id": "REQ-0004", "set": {"body": "CSV files for the finance system, including the IMO number for every vessel call."}, "evidence": [{"quote": "the finance team wants the CSV export to include the IMO number for every vessel call", "loc": "09:31 priya"}]}
+ ]}

@@ -1,0 +1,20 @@
+From: Ingrid Halvorsen <ingrid.halvorsen@valmar-port.example>
+To: Alex Moreau <alex@harbor.example>
+Subject: New berth rules and data residency update
+Date: Mon, 7 Dec 2026 08:14:00 +0100
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Dear Alex,
+
+Two updates from the Port Authority of Valmar.
+
+1. Effective 1 March 2027, berth assignments must keep a minimum gap of 2 hours between two vessels carrying hazardous cargo at adjacent berths.
+
+2. Our data protection office has updated its policy: port authority data may now be stored in any EEA region, which includes eu-north-1 (Stockholm), not only EU regions.
+
+Please confirm that Harbor will comply with the new berth rule.
+
+Kind regards,
+Ingrid Halvorsen
+Head of Port Operations

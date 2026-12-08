@@ -1,0 +1,8 @@
+[09:02] priya: morning! anyone up for lunch at the new ramen place?
+[09:05] jonas: always
+[09:11] mira: heads-up: SeaTrack rotates API keys on the 1st, someone needs to rotate ours in the vault before then
+[09:12] alex: mira can you take the key rotation?
+[09:12] mira: yes, I'll rotate the SeaTrack key by the 30th
+[09:20] jonas: reminder that the load test with 40 vessels is done, results are in the sprint review notes
+[09:24] jonas: btw the brief is wrong about peak load, it is more like 650 vessel calls per day, I checked last year's port statistics
+[09:31] priya: the finance team wants the CSV export to include the IMO number for every vessel call

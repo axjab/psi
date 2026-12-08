@@ -1,0 +1,14 @@
+{
+  "name": "psi",
+  "version": "3.0.0",
+  "description": "Psi (working name): a tool-driven project intelligence system. Turns raw project material into persistent, traceable knowledge and answers questions from it.",
+  "type": "module",
+  "bin": { "psi": "bin/psi.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/unit/ tests/e2e/",
+    "eval": "node tests/eval/run-eval.mjs"
+  },
+  "license": "MIT",
+  "private": true
+}

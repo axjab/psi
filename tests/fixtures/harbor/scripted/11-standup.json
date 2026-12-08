@@ -1,0 +1,7 @@
+{"relevance": "relevant", "summary": "Standup 8 Dec: rolling-horizon prototype replans 40 vessels in 14 s; SeaTrack premium costs 1200 EUR/month; finance sent the CSV field list.",
+ "rules_applied": ["RULE-006"],
+ "ops": [
+  {"op": "create", "ref": "f1", "kind": "fact", "title": "The rolling-horizon prototype replans 40 vessels in 14 seconds", "key": "scheduler.replan.duration-40-rolling", "basis": "fact", "confidence": "medium", "links": {"relates": ["PRB-0003", "DEC-0004"]}, "evidence": [{"quote": "the rolling horizon prototype replans 40 vessels in 14 seconds"}]},
+  {"op": "create", "ref": "f2", "kind": "fact", "title": "SeaTrack premium costs 1200 EUR per month", "key": "ingest.seatrack.premium-cost", "basis": "fact", "confidence": "high", "body": "Needs budget approval.", "links": {"relates": ["FCT-0008"]}, "evidence": [{"quote": "SeaTrack premium costs 1200 EUR per month"}]},
+  {"op": "update", "id": "PRB-0006", "set": {"status": "resolved"}, "evidence": [{"quote": "got the CSV field list from finance"}]}
+ ]}

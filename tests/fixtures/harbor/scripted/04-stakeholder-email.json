@@ -1,0 +1,8 @@
+{"relevance": "relevant", "summary": "Port authority: new hazardous-cargo gap rule from 1 March 2027; data residency relaxed from EU to EEA (contradicts confirmed REQ-0003); asks for a compliance confirmation.",
+ "rules_applied": ["RULE-002", "RULE-007", "RULE-011"],
+ "ops": [
+  {"op": "create", "ref": "r1", "kind": "requirement", "title": "Keep a 2-hour gap between hazardous-cargo vessels at adjacent berths (from 1 March 2027)", "key": "scheduler.constraints.hazardous-gap", "basis": "fact", "confidence": "high", "reported": true, "body": "Port Authority of Valmar rule, effective 1 March 2027.", "evidence": [{"quote": "berth assignments must keep a minimum gap of 2 hours between two vessels carrying hazardous cargo at adjacent berths"}]},
+  {"op": "create", "ref": "r2", "kind": "requirement", "title": "Port authority data may be stored in any EEA region", "key": "compliance.data.residency", "basis": "fact", "confidence": "high", "reported": true, "body": "Includes eu-north-1 (Stockholm).", "evidence": [{"quote": "port authority data may now be stored in any EEA region, which includes eu-north-1"}]},
+  {"op": "supersede", "id": "REQ-0003", "by": "r2", "evidence": [{"quote": "not only EU regions"}]},
+  {"op": "external_action", "action": "Reply to Ingrid Halvorsen confirming Harbor will comply with the hazardous-cargo gap rule", "target": "ingrid.halvorsen@valmar-port.example", "draft": "Dear Ingrid, thank you for the update. Harbor will enforce the 2-hour gap between hazardous-cargo vessels at adjacent berths from 1 March 2027. Kind regards, Alex"}
+ ]}

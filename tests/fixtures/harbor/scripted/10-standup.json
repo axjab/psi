@@ -1,0 +1,6 @@
+{"relevance": "relevant", "summary": "Standup 1 Dec: Jonas prototypes the rolling horizon; Priya blocked on the finance CSV field list; Mira asks SeaTrack about premium pricing.",
+ "rules_applied": [], "manual_steps": [{"signature": "resolve-standupbot-user-ids", "note": "mapped standupbot user IDs U01-U03 to names and epoch timestamps to dates by hand"}],
+ "ops": [
+  {"op": "create", "ref": "f1", "kind": "fact", "title": "Jonas is prototyping the rolling horizon in a branch", "basis": "fact", "confidence": "high", "links": {"relates": ["DEC-0004"]}, "evidence": [{"quote": "\"today\": \"prototype the rolling horizon in a branch\""}]},
+  {"op": "create", "ref": "b1", "kind": "problem", "title": "Billing schema blocked: finance has not sent the CSV field list", "category": "issue", "severity": "low", "basis": "fact", "confidence": "high", "links": {"relates": ["TSK-0003"]}, "evidence": [{"quote": "finance has not sent the CSV field list"}]}
+ ]}

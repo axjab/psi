@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:04.000 --> 00:00:09.000
+<v Alex Moreau>Okay, sprint review for Harbor. Mira, the ETA ingest first.
+
+00:00:10.000 --> 00:00:18.000
+<v Mira Okafor>The reconnect buffering is merged and deployed. Since Tuesday we have not dropped a single ETA message during reconnects.
+
+00:00:19.000 --> 00:00:27.000
+<v Jonas Weber>I ran the load test with 40 vessels. The optimizer needed 95 seconds for a full replan, so we are way over the 60 second limit.
+
+00:00:28.000 --> 00:00:38.000
+<v Jonas Weber>So we decided to switch the optimizer to a rolling horizon: only the next 12 hours are replanned on every ETA change, the rest every 15 minutes.
+
+00:00:39.000 --> 00:00:46.000
+<v Alex Moreau>Honestly, I think the 60 second requirement is too strict. We should probably relax it to 120 seconds.
+
+00:00:47.000 --> 00:00:54.000
+<v Priya Raman>Finance confirmed they need daily billing exports, not hourly ones.
+
+00:00:55.000 --> 00:01:03.000
+<v Mira Okafor>SeaTrack can probably push ETA updates every minute if we upgrade to their premium plan, but I have not checked the price.
+
+00:01:04.000 --> 00:01:10.000
+<v Alex Moreau>Jonas, please write a short design note on the rolling horizon by next Friday.

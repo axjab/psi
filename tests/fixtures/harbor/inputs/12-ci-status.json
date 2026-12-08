@@ -1,0 +1,1 @@
+{"kind": "ci_status", "pipeline": "harbor/main#4411", "job": "optimizer-loadtest", "status": "failed", "finished_at": "2026-12-08T10:12:00Z", "metrics": {"vessels": 40, "replan_seconds": 71}, "commit": "a1b2c3d"}

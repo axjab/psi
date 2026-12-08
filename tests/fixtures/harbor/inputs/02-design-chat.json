@@ -1,0 +1,10 @@
+[{"title": "Harbor: caching tide predictions", "create_time": 1765180800, "current_node": "m5",
+  "mapping": {
+    "root": {"id": "root", "message": null, "parent": null, "children": ["m1"]},
+    "m1": {"id": "m1", "parent": "root", "children": ["m2a", "m2"], "message": {"author": {"role": "user"}, "create_time": 1765180800, "content": {"content_type": "text", "parts": ["For Harbor we call the tide service for every replan. Would caching tide predictions be safe?"]}}},
+    "m2a": {"id": "m2a", "parent": "m1", "children": [], "message": {"author": {"role": "assistant"}, "create_time": 1765180810, "content": {"content_type": "text", "parts": ["You could simply store them in Redis forever and never call the tide service again."]}}},
+    "m2": {"id": "m2", "parent": "m1", "children": ["m3"], "message": {"author": {"role": "assistant"}, "create_time": 1765180820, "content": {"content_type": "text", "parts": ["Tide predictions are computed from harmonic constants, so for a given location they only change when the constants are updated, typically once a year. Caching them for 24 hours is safe. I would recommend caching per berth and invalidating the cache whenever the harmonic constants are updated. In my opinion this also removes most of the single-provider risk for short outages."]}}},
+    "m3": {"id": "m3", "parent": "m2", "children": ["m4"], "message": {"author": {"role": "user"}, "create_time": 1765180900, "content": {"content_type": "text", "parts": ["What about storm surge?"]}}},
+    "m4": {"id": "m4", "parent": "m3", "children": ["m5"], "message": {"author": {"role": "assistant"}, "create_time": 1765180910, "content": {"content_type": "text", "parts": ["Storm surge is not part of astronomical tide predictions. If you need surge you must take it from a separate meteorological feed; a 24-hour cache would not reflect it."]}}},
+    "m5": {"id": "m5", "parent": "m4", "children": [], "message": {"author": {"role": "user"}, "create_time": 1765180990, "content": {"content_type": "text", "parts": ["Thanks, that settles it for now."]}}}
+  }}]
